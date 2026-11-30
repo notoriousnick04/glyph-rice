@@ -231,7 +231,7 @@ Singleton {
     function hypr(lua) { Quickshell.execDetached(["hyprctl", "eval", lua]); }
 
     // kitty includes this file after its colors (include in kitty.conf); demonshot writes its palette there too
-    FileView { id: kitty; path: Quickshell.env("HOME") + "/.config/demonshot/kitty.conf"; printErrors: false }
+    FileView { id: kitty; path: Quickshell.env("HOME") + "/.config/glyph/kitty.conf"; printErrors: false }
     // 16 ANSI from concept: pastel only for terminal. Light theme rearranges them (make)
     readonly property var ansi: ["#0E0E0E", "#D71921", "#9BB59A", "#D9C38A", "#8EA3C2", "#B79BC2", "#8FB8B8", "#C9C9C9",
                                  "#4A4A4A", "#F0434B", "#B5CCB4", "#E8D6A8", "#AABBD4", "#CDB6D6", "#ABCDCD", "#F2F2F2"]

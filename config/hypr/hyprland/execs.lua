@@ -30,7 +30,7 @@ hl.on("hyprland.start", function()
     -- Forward bluetooth media commands to MPRIS
     hl.exec_cmd("mpris-proxy")
 
-    -- hypridle brings up the shell (Rules.idle): timings from house rules → ~/.config/demonshot/hypridle.conf
+    -- hypridle brings up the shell (Rules.idle): timings from house rules → ~/.config/glyph/hypridle.conf
 end)
 
 -- Resizer listener

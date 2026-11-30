@@ -125,8 +125,12 @@ links() {
         ln -s "$src" "$dst"
         echo "  $dst"
     done
-    # rules.json and kitty.conf the shell creates itself; rice brings up glyph and builds the folder theme
-    mkdir -p "$HOME/.config/demonshot" "${XDG_STATE_HOME:-$HOME/.local/state}/rice"
+    # rules.json, hypridle.conf and kitty.conf the shell creates itself; rice brings up glyph and builds the folder theme
+    # older clones used ~/.config/demonshot for those — keep the settings (monitors, idle, input) on the move to glyph/
+    if [ -d "$HOME/.config/demonshot" ] && [ ! -e "$HOME/.config/glyph" ]; then
+        mv "$HOME/.config/demonshot" "$HOME/.config/glyph"
+    fi
+    mkdir -p "$HOME/.config/glyph" "${XDG_STATE_HOME:-$HOME/.local/state}/rice"
     echo glyph > "${XDG_STATE_HOME:-$HOME/.local/state}/rice/shell"
     mkdir -p "$HOME/Pictures/Wallpapers" # wallpaper picker (Super+Shift+W) looks here
     fc-cache -f >/dev/null

@@ -5,13 +5,13 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
 
-// house rules: ~/.config/demonshot/rules.json — single source of truth for settings.
+// house rules: ~/.config/glyph/rules.json — single source of truth for settings.
 // Edits from Settings write the file (writeAdapter) and call the needed apply themselves. applyAll is called only by shell.qml on startup:
 // lock (lock.qml) also reads Theme → Rules, but applies nothing
 Singleton {
     id: root
 
-    readonly property string dir: Quickshell.env("HOME") + "/.config/demonshot"
+    readonly property string dir: Quickshell.env("HOME") + "/.config/glyph"
     readonly property alias store: adapter
 
     // eight colors in Theme order: void crypt wine plum rose crimson ash bone
