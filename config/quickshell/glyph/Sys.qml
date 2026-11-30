@@ -36,7 +36,7 @@ Singleton {
     PwNodeLinkTracker { id: micUse; node: root.mic }
     readonly property bool live: rec || micUse.linkGroups.length > 0
 
-    // ---- brightness: shared with demonshot Backlight (device found by brightnessctl) ----
+    // ---- brightness: device found by brightnessctl ----
     readonly property real bri: Backlight.value
     readonly property bool hasBri: !!Backlight.dev // no backlight (PC with monitor) — no brightness controls
     function setBri(v) { Backlight.set(v); }
@@ -55,7 +55,7 @@ Singleton {
     }
     readonly property string layout: kbd.slice(0, 2).toLowerCase() // "English (US)" → en
 
-    // ---- recording and airplane mode: toggled by hypr binds too, so poll. Nightlight — shared with demonshot, in its rules.json
+    // ---- recording and airplane mode: toggled by hypr binds too, so poll. Nightlight — in rules.json
     // ponytail: pgrep every 3 s; if noticeable — track processes via systemd-run --scope ----
     property bool rec: false
     readonly property bool night: Rules.store.night
@@ -129,7 +129,7 @@ Singleton {
     // adapter needs time after power on
     Timer { id: btResumeT; interval: 1500; onTriggered: { for (const d of Bluetooth.devices.values) if (root.btResume.includes(d.address) && !d.connected) d.connect(); } }
 
-    // ---- caffeine: stay awake. Inhibitor needs a live window — invisible 0×0, like demonshot ----
+    // ---- caffeine: stay awake. Inhibitor needs a live window — invisible 0×0 ----
     property bool caffeine: false
     IdleInhibitor {
         enabled: root.caffeine
@@ -143,7 +143,7 @@ Singleton {
         }
     }
 
-    // ---- vpn: clash verge via its tray items, as agreed in demonshot.
+    // ---- vpn: clash verge via its tray items:
     // ponytail: labels are English (language: en in verge); other language — change strings ----
     readonly property var verge: SystemTray.items.values.find(i => i.title === "clash-verge" || i.id.includes("clash-verge")) ?? null
     QsMenuOpener { id: vmenu; menu: root.verge?.menu ?? null }

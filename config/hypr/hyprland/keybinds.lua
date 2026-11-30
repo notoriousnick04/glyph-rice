@@ -1,7 +1,7 @@
 local vars = require("variables")
 local fn   = require("hyprland.functions")
 
--- shell globals — shell:<name>: registered by whichever shell is currently alive (demonshot, glyph), silent if it lacks it
+-- shell globals — shell:<name>: registered by whichever shell is currently alive, silent if it lacks it
 -- Launcher: tapping Super opens on release. Without interrupts Super+1 would also open the launcher,
 -- so every Super+<key> without consuming sends launcherInterrupt (bindin catchall broken since 0.55)
 hl.bind("SUPER + SUPER_L", hl.dsp.global("shell:launcher"), { release = true })

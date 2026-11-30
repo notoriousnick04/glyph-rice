@@ -1,5 +1,5 @@
 #!/bin/sh
-# rice — which quickshell shell is currently alive (demonshot, glyph…) and switching between them.
+# rice — which quickshell shell is currently alive, and switching between them.
 #   rice                current
 #   rice list           all shells: folders in ~/.config/quickshell with rice.json
 #   rice start          raise current (hypr on start)

@@ -224,13 +224,13 @@ Singleton {
     readonly property var bars: ["layout", "wifi", "bluetooth", "sound", "notes", "battery", "mode", "power", "cat"]
 
     // ---- look of everything outside shell. Only shell.qml calls: on start, on theme and color change ----
-    // hypr inherits demonshot: monitor, input, idle, night light and motion set by its Rules (shell.qml), animations — from
+    // hypr already has monitor, input, idle, night light and motion from Rules (shell.qml), animations — from
     // hypr config. From here — gaps/frame/blur/shadows from its rules.json, and glyph's own — frame colors, shadows, groups, background and
-    // rounding 20 (without them red glow and demonshot groups from hypr/variables.lua would remain).
-    // Back to demonshot: `rice switch` does hyprctl reload, its applyAll repaints
+    // rounding 20 (without them red glow and the groups from hypr/variables.lua would remain).
+    // Another shell: `rice switch` does hyprctl reload, its applyAll repaints
     function hypr(lua) { Quickshell.execDetached(["hyprctl", "eval", lua]); }
 
-    // kitty includes this file after its colors (include in kitty.conf); demonshot writes its palette there too
+    // kitty includes this file after its colors (include in kitty.conf); the shell writes its palette there too
     FileView { id: kitty; path: Quickshell.env("HOME") + "/.config/glyph/kitty.conf"; printErrors: false }
     // 16 ANSI from concept: pastel only for terminal. Light theme rearranges them (make)
     readonly property var ansi: ["#0E0E0E", "#D71921", "#9BB59A", "#D9C38A", "#8EA3C2", "#B79BC2", "#8FB8B8", "#C9C9C9",

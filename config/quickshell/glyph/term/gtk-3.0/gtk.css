@@ -1,5 +1,5 @@
 /* glyph: black, white dots, one red — Theme.qml palette. On and selected — white with black text, buttons and fields — pills,
-   red — only dangerous. The ~/.config/gtk-{3,4}.0/gtk.css link is set by `rice` (term); demonshot has its own.
+   red — only dangerous. The ~/.config/gtk-{3,4}.0/gtk.css link is set by `rice` (term).
    User css rules override the theme at any specificity: what's set here applies to all states */
 @define-color accent_color #F2F2F2;
 @define-color accent_bg_color #F2F2F2;

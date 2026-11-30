@@ -43,7 +43,7 @@ Rectangle {
     function btIcon(i) {
         return /audio|head/.test(i) ? "\u{F02CB}" : /mouse/.test(i) ? "\u{F037D}" : /keyboard/.test(i) ? "\u{F030C}" : /phone/.test(i) ? "\u{F03F2}" : "\u{F00AF}";
     }
-    // ponytail: enterprise (EAP) will not fit here - only psk; you will need - nmcli in demonshot Settings
+    // ponytail: enterprise (EAP) will not fit here - only psk; you will need - nmcli
     function tap(o) {
         touched();
         err = "";

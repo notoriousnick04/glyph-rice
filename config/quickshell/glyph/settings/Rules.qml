@@ -97,7 +97,7 @@ Singleton {
     // monitors from hyprctl monitors all — enabled and not mirrors: w × h and rates — current mode and its frequencies, x, y, lw × lh —
     // where it is and how many logical px (rotated — swapped)
     property var mons: []
-    // main — monScale and refresh apply to it (demonshot reads them too): built-in, even disabled (lid in dock), else first.
+    // main — monScale and refresh apply to it: built-in, even disabled (lid in dock), else first.
     // remembered in store.main by model (else by port): on desktop screen order changes on connect, and a cable
     // moves to another port or dock — scale must not go to another screen. Old store.main — port name, also searched
     property string first: ""
@@ -272,7 +272,7 @@ Singleton {
         idleDone = true;
         const s = store, dpms = a => `hyprctl dispatch 'hl.dsp.dpms({action = "${a}"})'`;
         const at = (min, on, back) => min ? `\nlistener {\n    timeout = ${min * 60}\n    on-timeout = ${on}${back ? `\n    on-resume = ${back}` : ""}\n}\n` : "";
-        const conf = "# demonshot: written by Rules.idle() from rules.json, do not edit by hand\n"
+        const conf = "# glyph: written by Rules.idle() from rules.json, do not edit by hand\n"
             + "general {\n    lock_cmd = ~/.config/quickshell/rice/rice lock\n    inhibit_sleep = 3\n"
             + `    before_sleep_cmd = loginctl lock-session\n    after_sleep_cmd = ${dpms("on")}\n}\n`
             + at(s.lockAfter, "loginctl lock-session") + at(s.dpmsAfter, dpms("off"), dpms("on"))
@@ -307,7 +307,7 @@ Singleton {
 
     // power modes, like caelestia: profile power-profiles-daemon. ultra on top — 60 Hz, no animations, blur and shadows,
     // on top of own settings, not touching them: exit — restored. 0 ultra · 1 saver · 2 balanced · 3 performance.
-    // Windows (blur, shadows) applied by caller: demonshot — windows(), glyph — Theme.apply() (windows() would strip its rounding)
+    // Windows (blur, shadows) applied by caller: Theme.apply() (windows() would strip its rounding)
     readonly property var modes: [
         { name: "ultra", short: "ULT", what: `power saver · ${rates[0]} hz · still` },
         { name: "saver", short: "ECO", what: "power saver" },

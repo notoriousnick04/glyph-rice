@@ -13,8 +13,8 @@ import qs.settings
 // dot. On the right is a live section: house - 3 × 3 bento layout, deck - screen with a panel at the edge, windows - desktop with gaps,
 // simple - a minute scale according to which the screen goes dark. Numbers are rings of dots (pull in a circle, wheel), toggle switches are pills,
 // where the white one leaves. ↑↓ — sections, Tab — by subject, ←→ — change, esc — close.
-// Everything is in action right away: Theme.state (glyph.json) and Rules.store (rules.json, shared with demonshot) + the required apply.
-// Gaps/frame/blur/shadows - via Theme.apply: Rules.windows() would return the windows to the demonshot look
+// Everything is in action right away: Theme.state (glyph.json) and Rules.store (rules.json) + the required apply.
+// Gaps/frame/blur/shadows - via Theme.apply: Rules.windows() would return the windows to the default look
 PanelWindow {
     id: root
 

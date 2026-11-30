@@ -22,7 +22,7 @@ import "wall"
 
 // glyph: rice in the spirit of nothing os. Home on wallpaper, bar, launcher, quick settings,
 // Glyph bars along edges instead of OSD, notification island, power menu, settings, deck (dashboard at bottom), clipboard, charms (emoji and symbols), screenshots, vpn, wallpapers. Locking — separate process (lock.qml).
-// Switches with demonshot via `rice switch` / Rice app — hypr binds are shared (shell:*), each shell takes its own
+// Switches with another shell via `rice switch` / Rice app — hypr binds are shared (shell:*), each shell takes its own
 ShellRoot {
     id: shell
 
@@ -61,7 +61,7 @@ ShellRoot {
         }
     }
 
-    // hypr like demonshot: its Rules (settings/Rules.qml, same ~/.config/demonshot/rules.json) sets monitor, input,
+    // hypr: its Rules (settings/Rules.qml, ~/.config/glyph/rules.json) sets monitor, input,
     // motion, nightlight and hypridle; on top Theme.apply — own border colors, rounding and kitty. We call it on theme change too
     Component.onCompleted: {
         hypr();
@@ -70,7 +70,7 @@ ShellRoot {
         Rules.idle();
     }
     // what lives in hypr config. It rereads it itself: saved any hypr file (links live — both git pull and branch
-    // switch), hyprctl reload — and returns defaults from variables.lua: demonshot borders, monitor, input, animations. Apply
+    // switch), hyprctl reload — and returns defaults from variables.lua: the original borders, monitor, input, animations. Apply
     // own on top again. hyprctl eval configreloaded doesn't send — no loop. Nightlight and hypridle — own processes, reload doesn't touch them
     function hypr() {
         Rules.monitor();
@@ -132,10 +132,10 @@ ShellRoot {
     }
     Shortcut { name: "launcherArm"; description: "Super press — reset interrupt"; onPressed: shell.interrupted = false }
     Shortcut { name: "launcherInterrupt"; description: "Super+<key> — don't open launcher"; onPressed: shell.interrupted = true }
-    // Super+Space (altar in demonshot) — deck, dashboard at bottom: launcher already on Super tap
+    // Super+Space — deck, dashboard at bottom: launcher already on Super tap
     Shortcut { name: "altar"; description: "deck: dashboard at bottom"; onPressed: deck.toggle() }
     Shortcut { name: "quick"; description: "quick settings"; onPressed: quick.toggle() }
-    Shortcut { name: "ward"; description: "quick settings"; onPressed: quick.toggle() } // Super+N in demonshot — same toggles
+    Shortcut { name: "ward"; description: "quick settings"; onPressed: quick.toggle() } // same toggles as the bar
     Shortcut { name: "settings"; description: "settings"; onPressed: prefs.toggle() }
     Shortcut { name: "power"; description: "power menu"; onPressed: power.visible ? power.close() : power.open() }
     Shortcut { name: "shot"; description: "screenshot"; onPressed: shot.open() }

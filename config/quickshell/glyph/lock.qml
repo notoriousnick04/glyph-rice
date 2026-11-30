@@ -6,7 +6,7 @@ import Quickshell.Services.Pam
 import Quickshell.Wayland
 import "lock"
 
-// lock — separate process, like demonshot: qs -p .../glyph/lock.qml (called by `rice lock`). Unlocked — exit.
+// lock — separate process: qs -p .../glyph/lock.qml (called by `rice lock`). Unlocked — exit.
 // Shell crashed — lock lives; lock crashed — Hyprland keeps screen closed, SUPER+ALT+L brings it back
 ShellRoot {
     id: shell

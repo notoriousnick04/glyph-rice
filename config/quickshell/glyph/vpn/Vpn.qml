@@ -6,7 +6,7 @@ import Quickshell.Wayland
 import qs
 import qs.components
 
-// vpn: Super+P. Everything from Clash Verge, as agreed in demonshot: toggles, mode, nodes and ping — items of its own tray (verge is aware),
+// vpn: Super+P. Everything from Clash Verge: toggles, mode, nodes and ping — items of its own tray (verge is aware),
 // profile — from its profiles.yaml, traffic and connections — from core socket (mihomo).
 // Panel 1040 centered. Left ring of 60 dots — tunnel: lit while System proxy or TUN enabled, red dot in center — alive.
 // Below it pills System/TUN, mode chips, profile. Right Doto speed, traffic matrix, nodes with ping segments; selected — white
