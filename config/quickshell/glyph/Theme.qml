@@ -251,7 +251,7 @@ Singleton {
            + `misc = { background_color = ${c(bg)} } })`);
 
         kitty.setText("# glyph: written by Theme.apply(), don't edit by hand\n" + [
-            ["font_family", "Space Mono"], ["window_padding_width", "26 30"], ["cursor_trail", "0"],
+            ["font_family", "Space Mono"], ["window_padding_width", "26 30"],
             ["foreground", fg], ["background", s1], ["cursor", fg], ["cursor_text_color", s1],
             ["selection_foreground", fg], ["selection_background", s3], ["url_color", grey],
             ["active_border_color", fg], ["inactive_border_color", s3],
