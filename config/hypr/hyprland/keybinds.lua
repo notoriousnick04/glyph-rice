@@ -23,8 +23,8 @@ for _, key in ipairs({
 }) do
     hl.bind("SUPER + " .. key, hl.dsp.global("shell:launcherInterrupt"), { non_consuming = true })
 end
--- shifted combos used below (browser, move window to workspace) also need to cancel the launcher arm
-for _, key in ipairs({ "Return", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" }) do
+-- shifted combos used below (browser, opencode, move window to workspace) also need to cancel the launcher arm
+for _, key in ipairs({ "A", "Return", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" }) do
     hl.bind("SUPER + SHIFT + " .. key, hl.dsp.global("shell:launcherInterrupt"), { non_consuming = true })
 end
 
@@ -157,6 +157,7 @@ hl.bind(vars.kbTerminal, function() hl.exec_cmd(vars.terminal) end) -- on press:
 hl.bind(vars.kbBrowser, hl.dsp.exec_cmd(vars.browser))
 hl.bind(vars.kbEditor, function() if vars.apps.editor then hl.exec_cmd(vars.apps.editor) end end)
 hl.bind(vars.kbFileExplorer, hl.dsp.exec_cmd(vars.fileExplorer))
+hl.bind(vars.kbOpencode, function() hl.exec_cmd(vars.terminal .. " " .. vars.opencode) end) -- on press: user.lua may change vars.terminal and vars.opencode
 hl.bind("CTRL + ALT + V", hl.dsp.exec_cmd(vars.audioSettings))
 
 -- Utilities

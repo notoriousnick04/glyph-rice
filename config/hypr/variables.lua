@@ -24,6 +24,7 @@ return {
     browser                    = "brave-origin",
     fileExplorer               = "nautilus",
     audioSettings              = "pavucontrol",
+    opencode                   = "opencode", -- Super+Shift+A, inside the terminal
     -- special workspace programs (launched if empty there) and editor. Binds read them on press,
     -- so own ones go in user.lua: require("variables").apps.editor = "codium". Not installed — an empty
     -- workspace opens. telegram and spotify are installed by install.sh --with
@@ -118,6 +119,7 @@ return {
     kbBrowser                  = "SUPER + SHIFT + Return",
     kbEditor                   = "SUPER + SHIFT + K",
     kbFileExplorer             = "SUPER + E",
+    kbOpencode                 = "SUPER + SHIFT + A",
 
     -- Misc
     kbSession                  = "CTRL + ALT + Delete",
