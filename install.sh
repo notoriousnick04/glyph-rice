@@ -23,7 +23,7 @@ PACMAN=(
     # terminal and console
     kitty fish starship fastfetch btop cava eza zoxide direnv opencode
     # apps from variables.lua
-    thunar pavucontrol
+    nautilus pavucontrol
     # fonts (cjk — kaomoji in Charms), icons (Papirus-Dark — base of Rice folder theme), dark base for gtk.css
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji papirus-icon-theme adw-gtk-theme
 )

@@ -22,7 +22,7 @@ return {
     -- Apps
     terminal                   = "kitty", -- not -1: shared process, GL broke after sleep (AMD and Intel), whitened all new windows until reboot (#12); cost ~230 ms instead of ~20
     browser                    = "brave-origin",
-    fileExplorer               = "thunar",
+    fileExplorer               = "nautilus",
     audioSettings              = "pavucontrol",
     -- special workspace programs (launched if empty there) and editor. Binds read them on press,
     -- so own ones go in user.lua: require("variables").apps.editor = "codium". Not installed — an empty
