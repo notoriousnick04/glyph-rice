@@ -10,13 +10,13 @@ import "../prefs"
 // wallpapers: Super+Shift+W or settings → look. Not image grid — whole screen is preview: selected assembles from dots
 // in wave from strip at bottom. Strip — circles-miniatures in dots, selected centered in ring (it glows by share of path through collection),
 // red dot under currently live. First circle — NOTHING: no image, only grid and orb.
-// ←→ / wheel — browse, tab — view (dots / grey photo / color), ↑↓ — dot step, shift ↑↓ — brightness, ↵ or click on
+// ←→ / wheel — browse, tab — view (dots / grey photo / color / dots in color), ↑↓ — dot step, shift ↑↓ — brightness, ↵ or click on
 // selected — set, esc — as before. Images — from Theme.state.wallDir, per-screen copies — in Theme.wallCache (once)
 PanelWindow {
     id: root
 
     readonly property string dir: Theme.state.wallDir || Quickshell.env("HOME") + "/Pictures/Wallpapers"
-    readonly property var looks: ["dots", "mono", "color"]
+    readonly property var looks: ["dots", "mono", "color", "dots+color"]
     // copies — in physical screen pixels, with margin for crop
     readonly property string res: {
         const s = Quickshell.screens[0];
@@ -140,8 +140,8 @@ magick "$1[0]" -resize "$3" -quality 90 "$2/.$b.jpg" 2>/dev/null && mv "$2/.$b.j
             if (e.key === Qt.Key_Left || e.key === Qt.Key_H) root.go(-1);
             else if (e.key === Qt.Key_Right || e.key === Qt.Key_L) root.go(1);
             else if (e.key === Qt.Key_Home) root.pick = "";
-            else if (e.key === Qt.Key_Tab) root.look = (root.look + 1) % 3;
-            else if (e.key === Qt.Key_Backtab) root.look = (root.look + 2) % 3;
+            else if (e.key === Qt.Key_Tab) root.look = (root.look + 1) % root.looks.length;
+            else if (e.key === Qt.Key_Backtab) root.look = (root.look + root.looks.length - 1) % root.looks.length;
             else if ((up || down) && e.modifiers & Qt.ShiftModifier) root.bright = Math.max(10, Math.min(100, root.bright + (up ? 5 : -5)));
             else if (up || down) root.pitch = Math.max(4, Math.min(32, root.pitch + (up ? 1 : -1)));
             else if (e.key === Qt.Key_Return || e.key === Qt.Key_Enter) root.apply();

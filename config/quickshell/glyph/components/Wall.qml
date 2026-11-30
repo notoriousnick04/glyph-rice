@@ -1,7 +1,8 @@
 import QtQuick
 import qs
 
-// wallpaper: image as a dot matrix (look 0), grayscale photo in theme tone (1) or color (2) — see shaders/wall.frag.
+// wallpaper: image as a dot matrix (look 0), grayscale photo in theme tone (1), color (2) or dot matrix in color (3) — see
+// shaders/wall.frag.
 // Two images: the one on screen and the incoming one. When it arrives — wave from origin, at the end they swap roles, old one unloads.
 // Empty path — transparent: grid and orb under the wallpaper. opaque — image covered everything, what's under it need not be drawn
 Item {
@@ -87,7 +88,7 @@ Item {
         readonly property color bg: Theme.bg
         readonly property real pitch: root.pitch
         readonly property real bright: root.bright
-        property real dots: root.look === 0 ? 1 : 0
+        property real dots: root.look === 0 || root.look === 3 ? 1 : 0
         property real mono: root.look < 2 ? 1 : 0
         property real wave: 0
         Behavior on dots { NumberAnimation { duration: 700; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
