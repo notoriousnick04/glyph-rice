@@ -29,7 +29,7 @@ PACMAN=(
 )
 
 AUR=(
-    qtengine darkly-bin bibata-cursor-theme-bin
+    qtengine darkly-bin
     brave-origin-bin
 )
 

@@ -74,7 +74,7 @@ return {
     -- Misc
     volumeStep                 = 5,
     volumeMax                  = 100,
-    cursorTheme                = "Bibata-Modern-Classic",
+    cursorTheme                = "Adwaita", -- default black cursor
     cursorSize                 = 23,
     sleepGestureCmd            = "systemctl suspend-then-hibernate || systemctl suspend", -- no hibernation — plain sleep
 
