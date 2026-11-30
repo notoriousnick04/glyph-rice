@@ -127,8 +127,6 @@ hl.layer_rule({ match = { namespace = "selection" }, animation = "fade" })      
 hl.layer_rule({ match = { namespace = "wayfreeze" }, animation = "fade" })                  -- wayfreeze
 hl.layer_rule({ match = { namespace = "launcher" }, animation = "popin 80%", blur = true }) -- Fuzzel
 
--- Shell: all demonshot windows animate themselves (slam), compositor doesn't interfere
-hl.layer_rule({ match = { namespace = "demonshot-.*" }, no_anim = true })
 -- glyph: OSD bars, island, quick settings and its own modules draw their own appearance — compositor doesn't interfere (and doesn't slow down OSD);
 -- power menu has no own animation — soft fade
 hl.layer_rule({ match = { namespace = "glyph-power" }, animation = "fade" })

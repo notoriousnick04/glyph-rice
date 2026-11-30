@@ -4,11 +4,11 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-// weather from open-meteo every 30 min. Location: DEMONSHOT_LATLON="52.52,13.40", otherwise by IP (ipinfo.io)
+// weather from open-meteo every 30 min. Location: GLYPH_LATLON="52.52,13.40", otherwise by IP (ipinfo.io)
 Singleton {
     id: root
 
-    property string loc: Quickshell.env("DEMONSHOT_LATLON") ?? ""
+    property string loc: Quickshell.env("GLYPH_LATLON") || Quickshell.env("DEMONSHOT_LATLON") || ""
     property var now: null     // { temp, feels, code, wind, windDir, gusts, humidity, pressure, rain, day }
     property var days: []      // [{ date, code, max, min, rain }]
     property var sun: null     // { rise, set } — today's Date

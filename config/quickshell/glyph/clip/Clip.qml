@@ -15,8 +15,8 @@ PanelWindow {
         code: "\u{F0169}", text: "\u{F09A8}", link: "\u{F0337}", image: "\u{F02E9}", color: "\u{F03D8}", file: "\u{F0214}"
     })
     readonly property var filters: ["all", "text", "links", "images"]
-    // ponytail: image cache shared with demonshot — same files in XDG_RUNTIME_DIR, cleared on session exit
-    readonly property string cache: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/demonshot-clip-"
+    // ponytail: image cache in XDG_RUNTIME_DIR, cleared on session exit
+    readonly property string cache: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/glyph-clip-"
 
     property var entries: [] // { id, text, type }
     property var held: []

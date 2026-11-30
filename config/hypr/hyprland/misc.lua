@@ -1,4 +1,4 @@
-local scheme = require("scheme.demonshot")
+local scheme = require("scheme.glyph")
 
 hl.config({
     misc = {

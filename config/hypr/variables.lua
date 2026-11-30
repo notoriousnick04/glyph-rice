@@ -1,10 +1,10 @@
-local scheme = require("scheme.demonshot")
+local scheme = require("scheme.glyph")
 local home   = os.getenv("HOME")
 
--- DEMONSHOT_NESTED=1 Hyprland -c …/rice/config/hypr/hyprland.lua — nested session for debugging:
+-- GLYPH_NESTED=1 Hyprland -c …/rice/config/hypr/hyprland.lua — nested session for debugging:
 -- system daemons already run outside
-local nested = os.getenv("DEMONSHOT_NESTED") ~= nil
--- which shell is alive (demonshot, glyph…), rice decides: `rice switch <name>` or the Rice app.
+local nested = os.getenv("GLYPH_NESTED") ~= nil or os.getenv("DEMONSHOT_NESTED") ~= nil
+-- which shell is alive (glyph, or another installed one), rice decides: `rice switch <name>` or the Rice app.
 -- Full path: ~/.local/bin isn't in hypr's PATH
 local rice   = home .. "/.config/quickshell/rice/rice"
 
