@@ -82,7 +82,8 @@ gifs for the home cat tile from `~/Pictures/Gifs` (pick one in prefs → home, o
 The power button opens the menu instead of powering off: `install.sh` writes
 `/etc/systemd/logind.conf.d/zz-glyph-power.conf` with `HandlePowerKey=ignore` (undo — delete it; applies after
 `systemctl restart systemd-logind` or a reboot). While the screen is locked the button does nothing.
-`--links` and non-Arch installs get it with `install.sh --power` (sudo).
+`--links` and non-Arch installs get it with `install.sh --power` (sudo). Holding the button still cuts power —
+that is firmware, below logind.
 
 Passwordless sudo for dev (quick settings → `sudo`, prefs → idle): `sudodev` writes
 `/etc/sudoers.d/zz-glyph-sudo` (`<user> ALL=(ALL:ALL) NOPASSWD: ALL`) after polkit auth. The tile reads `sudo -n`, so it
