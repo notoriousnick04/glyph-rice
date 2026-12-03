@@ -123,7 +123,7 @@ return {
 
     -- Misc
     kbSession                  = "CTRL + ALT + Delete",
-    kbPower                    = "SUPER + Escape",
+    kbPower                    = "XF86PowerOff", -- the power button; logind ignores it (install.sh)
     kbAltar                    = "SUPER + Space",
     kbLock                     = "SUPER + L",
     kbRestoreLock              = "SUPER + ALT + L",

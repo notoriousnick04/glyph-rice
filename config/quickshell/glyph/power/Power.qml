@@ -6,7 +6,7 @@ import qs
 import qs.components
 import qs.services
 
-// power menu: Super+Esc. Screen almost black, left column Doto words: selected large with red dot, others Mute.
+// power menu: the power button (logind: HandlePowerKey=ignore, install.sh). Screen almost black, left column Doto words: selected large with red dot, others Mute.
 // Up/Down — word smoothly grows/shrinks. Right ring of 60 dots: uptime (share of six-hour shift)
 PanelWindow {
     id: root

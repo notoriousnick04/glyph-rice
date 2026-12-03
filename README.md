@@ -32,7 +32,7 @@ Fork of [Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice
 | **VPN** | Clash Verge panel | `Super` `P` |
 | **Cal** | calendar, focus timer | click the clock |
 | **Buds** | Nothing / CMF earbuds: battery, ANC | |
-| **Power** | power menu | `Super` `Esc` |
+| **Power** | power menu | power button |
 | **Lock** | lock screen | `Super` `L` |
 | **Login** | SDDM theme: sessions on a camera dial, a Glyph tachometer that fills as you type, a staged power-on | `←` `→` |
 | **Style** | where the colour comes from, like caelestia: Nothing (black, white, red), the wallpaper (one of its tones through a Material You variant — monochrome, neutral, tonal spot, rainbow, content, fidelity, fruit salad, expressive, vibrant) or a palette — Catppuccin, Rosé Pine, Gruvbox, Nord, Dracula, Tokyo Night, Everforest, Kanagawa. Shell, Hyprland and kitty follow at once, GTK and Qt apps when they next start | launcher → style, Prefs → Style (a live mock-up of the desktop shows the palette under the cursor before you pick it) |
@@ -77,6 +77,11 @@ gifs for the home cat tile from `~/Pictures/Gifs` (pick one in prefs → home, o
 | `fish/` | `~/.config/fish` |
 | `fonts/` | `~/.local/share/fonts/glyph` |
 | `sddm/glyph/` | copied to `/usr/share/sddm/themes/glyph` (the `sddm` user can't read your home), set in `/etc/sddm.conf.d/zz-glyph.conf`; to undo, delete both |
+
+The power button opens the menu instead of powering off: `install.sh` writes
+`/etc/systemd/logind.conf.d/zz-glyph-power.conf` with `HandlePowerKey=ignore` (undo — delete it; applies after
+`systemctl restart systemd-logind` or a reboot). While the screen is locked the button does nothing.
+`--links` and non-Arch installs add that file by hand.
 
 Monitor, backlight, GPU and sensors are detected. Keyboard layouts are in `hypr/hyprland/input.lua`,
 default apps in `hypr/variables.lua`. Earbuds photo: `quickshell/glyph/buds/<device-name>.png`.

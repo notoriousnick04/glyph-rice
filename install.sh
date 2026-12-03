@@ -110,6 +110,17 @@ services() {
     xdg-user-dirs-update
 }
 
+powerkey() { # the button belongs to the shell: logind would power off before Hyprland sees XF86PowerOff
+    say "power button: glyph power menu"
+    sudo mkdir -p /etc/systemd/logind.conf.d
+    # zz-: conf.d files read alphabetically, the next overrides — ours last, on top of others
+    printf '[Login]\nHandlePowerKey=ignore\n' | sudo tee /etc/systemd/logind.conf.d/zz-glyph-power.conf >/dev/null
+    # /etc/systemd/logind.conf takes precedence over conf.d
+    if grep -qsE '^\s*HandlePowerKey=' /etc/systemd/logind.conf; then
+        say "/etc/systemd/logind.conf sets HandlePowerKey and wins over conf.d: set it to ignore there"
+    fi
+}
+
 links() {
     say "symlinks (old files → $BACKUP)"
     local src dst
@@ -164,7 +175,7 @@ case "${1:-}" in
     --sddm) greeter ;;
     ""|--with) command -v pacman >/dev/null || { echo "packages install on Arch only; on another distro: $0 --links"; exit 1; }
         [ "${1:-}" = --with ] && WITH="${*:2}" # both comma and space separated
-        extras; packages; services; links; greeter
+        extras; packages; services; powerkey; links; greeter
         # spicetify needs Spotify already downloaded and logged in, so there's nothing to apply before first launch
         [[ " ${WITH//,/ } " == *" spotify "* ]] && say "spotify: launch it, log in, then run spicetify config custom_apps marketplace && spicetify backup apply"
         say "done. reboot and pick Hyprland in sddm" ;;
