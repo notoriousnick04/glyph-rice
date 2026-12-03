@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# glyph: passwordless sudo for dev — run through pkexec: sudodev on | off
+# the user comes from PKEXEC_UID, not argv, so there is nothing to inject, and
+# visudo checks the file before it lands in /etc/sudoers.d
+set -euo pipefail
+
+f=/etc/sudoers.d/zz-glyph-sudo
+
+[ "$(id -u)" -eq 0 ] || { echo "run me through pkexec" >&2; exit 1; }
+
+case "${1:-}" in
+    on)
+        u=$(getent passwd "${PKEXEC_UID:?no PKEXEC_UID}" | cut -d: -f1)
+        [ -n "$u" ] || { echo "no such user" >&2; exit 2; }
+        t=$(mktemp)
+        trap 'rm -f "$t"' EXIT
+        # -cf: a typo must never reach /etc/sudoers.d and lock sudo out
+        printf '# glyph: passwordless sudo for dev (quick settings → sudo). delete this file to undo\n%s ALL=(ALL:ALL) NOPASSWD: ALL\n' "$u" >"$t"
+        visudo -cf "$t" >/dev/null
+        install -m 0440 -o root -g root "$t" "$f"
+        ;;
+    off) rm -f "$f" ;;
+    *)   echo "usage: sudodev on | off" >&2; exit 1 ;;
+esac

@@ -43,6 +43,7 @@ PanelWindow {
     Behavior on t { NumberAnimation { duration: Theme.t; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
     function open() {
         pickMon = Hyprland.focusedMonitor?.name ?? "";
+        Sys.checkSudo();
         shown = true;
         stage.forceActiveFocus();
     }
@@ -1242,6 +1243,7 @@ PanelWindow {
                 spacing: 24
                 Pick { label: "sleep into"; visible: Rules.canHibernate; opts: ["suspend", "hibernate"]; cur: root.r.hibernate ? 1 : 0; onPicked: i => { root.r.hibernate = i === 1; Rules.idle(); } }
                 Toggle { text: "caffeine"; on: Sys.caffeine; onFlip: Sys.caffeine = !Sys.caffeine }
+                Toggle { text: "sudo"; on: Sys.sudo; onFlip: { root.close(); Sys.toggleSudo(); } } // polkit asks in its own window
             }
         }
 

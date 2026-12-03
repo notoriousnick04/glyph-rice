@@ -143,6 +143,29 @@ Singleton {
         }
     }
 
+    // ---- passwordless sudo (dev): nothing stored, `sudo -n` itself says whether it is on ----
+    property bool sudo: false
+    function checkSudo() { sudoP.running = true; }
+    Process {
+        id: sudoP
+        command: ["sh", "-c", "sudo -n true 2>/dev/null"]
+        onExited: code => root.sudo = code === 0
+    }
+    // on/off through pkexec (polkit agent — execs.lua): the shell has no root of its own
+    function toggleSudo() {
+        sudo = !sudo; // optimistic — the panel closes under it, prefs redraws at once
+        sudoT.running = true;
+    }
+    Process {
+        id: sudoT
+        command: ["pkexec", Quickshell.shellPath("sudodev"), root.sudo ? "on" : "off"]
+        onExited: code => {
+            if (code !== 0) root.sudo = !root.sudo;      // auth cancelled or failed — back
+            else if (!root.sudo) root.sh("sudo -k");     // off — drop the cached timestamp now, not in 15 min
+            root.checkSudo();
+        }
+    }
+
     // ---- vpn: clash verge via its tray items:
     // ponytail: labels are English (language: en in verge); other language — change strings ----
     readonly property var verge: SystemTray.items.values.find(i => i.title === "clash-verge" || i.id.includes("clash-verge")) ?? null

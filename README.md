@@ -22,7 +22,7 @@ Fork of [Nebelung-cloud/glyph-rice](https://github.com/Nebelung-cloud/glyph-rice
 | **Home** | clock, greeting, widgets (cava as a round Glyph Matrix), dot grid | |
 | **Glyph** | screen edges as OSD: volume, brightness, notifications, progress | |
 | **Launcher** | apps, style, windows, calculator | `Super` |
-| **Quick** | quick settings, game mode, media, notifications; also opens from the right edge | `Super` `A` |
+| **Quick** | quick settings, passwordless sudo (dev), game mode, media, notifications; also opens from the right edge | `Super` `A` |
 | **Deck** | dashboard from the bottom edge | `Super` `Space` |
 | **Prefs** | settings, bar and home layout, audio devices | `Super` `I` |
 | **Shot** | screenshots, editor, recording | `Print` |
@@ -82,6 +82,11 @@ The power button opens the menu instead of powering off: `install.sh` writes
 `/etc/systemd/logind.conf.d/zz-glyph-power.conf` with `HandlePowerKey=ignore` (undo — delete it; applies after
 `systemctl restart systemd-logind` or a reboot). While the screen is locked the button does nothing.
 `--links` and non-Arch installs add that file by hand.
+
+Passwordless sudo for dev (quick settings → `sudo`, prefs → idle): `sudodev` writes
+`/etc/sudoers.d/zz-glyph-sudo` (`<user> ALL=(ALL:ALL) NOPASSWD: ALL`) after polkit auth. The tile reads `sudo -n`, so it
+always shows what is really on; off also runs `sudo -k` so the cached timestamp dies at once. Undo — `sudo rm
+/etc/sudoers.d/zz-glyph-sudo`. Dev boxes only: while it is on, anything running as you is root.
 
 Monitor, backlight, GPU and sensors are detected. Keyboard layouts are in `hypr/hyprland/input.lua`,
 default apps in `hypr/variables.lua`. Earbuds photo: `quickshell/glyph/buds/<device-name>.png`.

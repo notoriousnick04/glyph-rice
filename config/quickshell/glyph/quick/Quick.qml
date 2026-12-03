@@ -31,7 +31,7 @@ PanelWindow {
     }
     // open list: "wifi" | "bt" - under the pills (Picker), "rec" - under the tiles (Rec), "" - nothing
     property string pick: ""
-    onOpenChanged: if (open) Sys.earRun([]); else pick = ""
+    onOpenChanged: { if (open) { Sys.earRun([]); Sys.checkSudo(); } else pick = "" }
     // cursor 500ms outside the panel and Hot bar - close. seen: Hyprland does not give the cursor to a fresh surface until the mouse moves -
     // until the first movement, it is not known where he is, and the panel waits (otherwise, at a stationary cursor it would open and immediately close)
     Timer { interval: 500; running: root.open && root.peeked && seen.hovered && !keep.hovered && !edge.hovered; onTriggered: root.close() }
@@ -197,6 +197,7 @@ PanelWindow {
                         Tile { icon: "\u{F044A}"; name: "record"; on: Sys.rec; picked: root.pick === "rec"; onClicked: { root.close(); Sys.toggleRec(); } onMenu: root.pick = picked ? "" : "rec" }
                         Tile { icon: "\u{F0483}"; name: "vpn"; on: Sys.vpn; onClicked: Sys.toggleVpn() }
                         Tile { icon: "\u{F050E}"; name: "dark"; on: !Theme.light; onClicked: Theme.setLight(!Theme.light) }
+                        Tile { icon: "\u{F0306}"; name: "sudo"; on: Sys.sudo; onClicked: { root.close(); Sys.toggleSudo(); } }
                     }
 
                     Rec { width: parent.width; visible: root.pick === "rec"; onTouched: root.pin(); onStart: { root.close(); Sys.toggleRec(); } }
