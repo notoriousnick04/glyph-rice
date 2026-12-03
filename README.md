@@ -60,6 +60,7 @@ git clone https://github.com/notoriousnick04/glyph-rice ~/.local/share/glyph
 ~/.local/share/glyph/install.sh                  # Arch: packages, services, symlinks, login theme
 ~/.local/share/glyph/install.sh --with telegram  # same, extras picked up front
 ~/.local/share/glyph/install.sh --links          # any distro: symlinks only
+~/.local/share/glyph/install.sh --power          # power button -> menu only (sudo); for --links and other distros
 ~/.local/share/glyph/install.sh --sddm           # login theme only (sudo); run again after editing it
 ```
 
@@ -81,7 +82,7 @@ gifs for the home cat tile from `~/Pictures/Gifs` (pick one in prefs → home, o
 The power button opens the menu instead of powering off: `install.sh` writes
 `/etc/systemd/logind.conf.d/zz-glyph-power.conf` with `HandlePowerKey=ignore` (undo — delete it; applies after
 `systemctl restart systemd-logind` or a reboot). While the screen is locked the button does nothing.
-`--links` and non-Arch installs add that file by hand.
+`--links` and non-Arch installs get it with `install.sh --power` (sudo).
 
 Passwordless sudo for dev (quick settings → `sudo`, prefs → idle): `sudodev` writes
 `/etc/sudoers.d/zz-glyph-sudo` (`<user> ALL=(ALL:ALL) NOPASSWD: ALL`) after polkit auth. The tile reads `sudo -n`, so it

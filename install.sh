@@ -3,6 +3,7 @@
 #   ./install.sh                   packages + services + symlinks; asks what to add from EXTRA
 #   ./install.sh --with telegram   same without prompting (--with "" — only the rice itself)
 #   ./install.sh --links           symlinks only (on an already set up system)
+#   ./install.sh --power           only the power-button rule for logind (sudo); for --links and other distros
 #   ./install.sh --sddm            only the login theme (sudo); after edits in config/sddm — again
 set -euo pipefail
 
@@ -172,6 +173,7 @@ greeter() { # login theme. Copy, not link: sddm user can't read locked $HOME. fo
 
 case "${1:-}" in
     --links) links ;; # on any distro (NixOS, Fedora…): packages then yours, list — in README
+    --power) powerkey ;;
     --sddm) greeter ;;
     ""|--with) command -v pacman >/dev/null || { echo "packages install on Arch only; on another distro: $0 --links"; exit 1; }
         [ "${1:-}" = --with ] && WITH="${*:2}" # both comma and space separated
@@ -179,5 +181,5 @@ case "${1:-}" in
         # spicetify needs Spotify already downloaded and logged in, so there's nothing to apply before first launch
         [[ " ${WITH//,/ } " == *" spotify "* ]] && say "spotify: launch it, log in, then run spicetify config custom_apps marketplace && spicetify backup apply"
         say "done. reboot and pick Hyprland in sddm" ;;
-    *) echo "usage: $0 [--with telegram,spotify,clash | --links | --sddm]"; exit 1 ;;
+    *) echo "usage: $0 [--with telegram,spotify,clash | --links | --power | --sddm]"; exit 1 ;;
 esac
