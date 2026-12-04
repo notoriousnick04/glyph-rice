@@ -12,6 +12,7 @@ import "deck"
 import "glyph"
 import "home"
 import "launcher"
+import "polkit"
 import "power"
 import "prefs"
 import "quick"
@@ -26,6 +27,7 @@ import "wall"
 ShellRoot {
     id: shell
 
+    Polkit {}
     Launcher { id: launcher }
     Quick { id: quick; onPowerRequested: power.open(); onSettingsRequested: prefs.open() }
     Power { id: power }

@@ -10,7 +10,7 @@ hl.on("hyprland.start", function()
 
     -- Keyring and auth
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+    -- polkit agent lives in quickshell (glyph/polkit/Polkit.qml); polkit-gnome kept installed as fallback
 
     -- Clipboard history
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
