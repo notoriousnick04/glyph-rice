@@ -5,9 +5,9 @@ import Quickshell.Wayland
 import qs
 import qs.components
 
-// polkit agent: replaces polkit-gnome. When a system action asks for auth (pkexec, nm, etc.)
-// PolkitAgent gets a flow; we show a centered glyph modal. Exclusive keyboard — type password,
-// Enter submits, Esc cancels. The shell owns the session agent, so no external polkit UI runs.
+// polkit agent: replaces polkit-gnome. Glyph-native auth modal — same overlay language as
+// launcher/power, but quieter than power: red lock dot, Doto heading, launcher-style input pill,
+// keyboard hints instead of generic buttons. The shell owns the session agent.
 PanelWindow {
     id: root
 
@@ -59,7 +59,7 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.scrim
+        color: Theme.fade(Theme.bg, 0.72)
         opacity: root.active ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.t; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
         MouseArea { anchors.fill: parent; onClicked: root.cancel() }
@@ -72,56 +72,64 @@ PanelWindow {
         Rectangle {
             id: panel
             anchors.centerIn: parent
-            width: 560
-            height: col.implicitHeight + 64
-            radius: Theme.corner(36)
+            width: 640
+            height: col.implicitHeight + 72
+            radius: Theme.corner(44)
             color: Theme.s1
             border { width: 1; color: Theme.s2 }
             opacity: root.active ? 1 : 0
-            scale: root.active ? 1 : 0.96
+            scale: root.active ? 1 : 0.97
+            y: root.active ? 0 : 16
             Behavior on opacity { NumberAnimation { duration: Theme.t; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
             Behavior on scale { NumberAnimation { duration: Theme.t; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
-            MouseArea { anchors.fill: parent } // don't dismiss through the card
+            Behavior on y { NumberAnimation { duration: Theme.t; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.glide } }
+            MouseArea { anchors.fill: parent }
 
             Column {
                 id: col
-                x: 32; y: 32
-                width: parent.width - 64
-                spacing: 18
+                x: 36; y: 36
+                width: parent.width - 72
+                spacing: 0
 
                 Row {
-                    spacing: 14
+                    spacing: 12
                     Rectangle {
-                        width: 44; height: 44; radius: 22
-                        color: Theme.fade(Theme.accent, 0.18)
-                        Icon { anchors.centerIn: parent; text: "\u{F033E}"; color: Theme.accent; font.pixelSize: 22 } // lock
-                    }
-                    Column {
+                        width: 10; height: 10; radius: 5
                         anchors.verticalCenter: parent.verticalCenter
-                        width: col.width - 58
-                        spacing: 4
-                        Lb { text: "authentication required"; color: Theme.accent }
-                        Text {
-                            width: parent.width
-                            text: root.flow?.message ?? "An application is requesting authentication."
-                            wrapMode: Text.Wrap
-                            font { family: Theme.ui; pixelSize: 20; weight: Font.Medium }
-                            color: Theme.fg
-                        }
+                        color: Theme.accent
                     }
+                    Lb { text: "system  ·  authentication"; color: Theme.grey }
+                }
+
+                Num {
+                    topPadding: lead + 18
+                    bottomPadding: lead + 8
+                    text: "UNLOCK"
+                    font.pixelSize: 96
+                    color: Theme.fg
+                }
+
+                Text {
+                    width: parent.width
+                    text: root.flow?.message ?? "An application is requesting authentication."
+                    wrapMode: Text.Wrap
+                    font { family: Theme.ui; pixelSize: 20; weight: Font.Medium }
+                    color: Theme.fg
                 }
 
                 Text {
                     visible: !!text
+                    topPadding: 8
                     width: parent.width
                     text: root.flow?.actionId ?? ""
                     wrapMode: Text.WrapAnywhere
-                    font { family: Theme.mono; pixelSize: 12 }
+                    font { family: Theme.mono; pixelSize: 12; letterSpacing: 0.4 }
                     color: Theme.mute
                 }
 
                 Text {
                     visible: !!text
+                    topPadding: visible ? 14 : 0
                     width: parent.width
                     text: {
                         const id = root.flow?.selectedIdentity;
@@ -132,19 +140,30 @@ PanelWindow {
                     color: Theme.grey
                 }
 
+                Item { width: 1; height: 26 }
+
                 Rectangle {
+                    id: inputBox
                     width: parent.width
-                    height: 56
-                    radius: Theme.corner(16)
+                    height: 66
+                    radius: Theme.corner(33)
                     color: Theme.s2
                     border { width: 1; color: root.fail ? Theme.accent : (field.activeFocus ? Theme.s3 : "transparent") }
                     Behavior on border.color { ColorAnimation { duration: Theme.t / 2 } }
 
-                    Icon { id: keyIcon; x: 18; anchors.verticalCenter: parent.verticalCenter; text: "\u{F0306}"; color: Theme.grey; font.pixelSize: 18 } // key
+                    Icon {
+                        id: keyIcon
+                        x: 24
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "\u{F033E}"
+                        color: root.fail ? Theme.accent : Theme.grey
+                        font.pixelSize: 22
+                    }
+
                     TextInput {
                         id: field
-                        anchors { left: keyIcon.right; leftMargin: 14; right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
-                        font { family: Theme.ui; pixelSize: 18 }
+                        anchors { left: keyIcon.right; leftMargin: 16; right: parent.right; rightMargin: 24; verticalCenter: parent.verticalCenter }
+                        font { family: Theme.ui; pixelSize: 22 }
                         color: Theme.fg
                         echoMode: (root.flow?.responseVisible ?? false) ? TextInput.Normal : TextInput.Password
                         selectionColor: Theme.s3
@@ -161,6 +180,7 @@ PanelWindow {
                         }
                         Text {
                             visible: !field.text
+                            x: 2
                             text: root.flow?.inputPrompt ?? "Password"
                             font: field.font
                             color: Theme.mute
@@ -170,6 +190,7 @@ PanelWindow {
 
                 Text {
                     visible: !!text
+                    topPadding: 14
                     width: parent.width
                     text: root.flow?.supplementaryMessage ?? ""
                     wrapMode: Text.Wrap
@@ -177,21 +198,20 @@ PanelWindow {
                     color: root.flow?.supplementaryIsError ? Theme.accent : Theme.grey
                 }
 
+                Item { width: 1; height: 28 }
+
                 Row {
-                    anchors.right: parent.right
-                    spacing: 10
-                    Rectangle {
-                        width: cancelLb.implicitWidth + 36; height: 40; radius: 20
-                        color: cancelTap.pressed ? Theme.s3 : Theme.s2
-                        Lb { id: cancelLb; anchors.centerIn: parent; text: "cancel"; color: Theme.grey }
-                        TapHandler { id: cancelTap; onTapped: root.cancel() }
+                    spacing: 34
+                    Lb {
+                        text: "↵  authenticate"
+                        color: field.text.length > 0 ? Theme.fg : Theme.grey
+                        Behavior on color { ColorAnimation { duration: Theme.t / 2 } }
+                        TapHandler { onTapped: root.submit() }
                         HoverHandler { cursorShape: Qt.PointingHandCursor }
                     }
-                    Rectangle {
-                        width: authLb.implicitWidth + 36; height: 40; radius: 20
-                        color: authTap.pressed ? Theme.fade(Theme.accent, 0.75) : Theme.accent
-                        Lb { id: authLb; anchors.centerIn: parent; text: "authenticate"; color: Theme.ink }
-                        TapHandler { id: authTap; onTapped: root.submit() }
+                    Lb {
+                        text: "esc  cancel"
+                        TapHandler { onTapped: root.cancel() }
                         HoverHandler { cursorShape: Qt.PointingHandCursor }
                     }
                 }
