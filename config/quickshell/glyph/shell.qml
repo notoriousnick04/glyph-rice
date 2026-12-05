@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import "bar"
+import "Activate"
 import "buds"
 import "cal"
 import "charms"
@@ -60,6 +61,7 @@ ShellRoot {
                 onPowerClicked: power.visible ? power.close() : power.open()
                 onClockClicked: cal.toggle()
             }
+            Activate { screen: s.modelData; visible: Theme.state.activate }
         }
     }
 
