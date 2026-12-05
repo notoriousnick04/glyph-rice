@@ -307,9 +307,9 @@ Singleton {
     // power modes, like caelestia: profile power-profiles-daemon. 0 saver · 1 balanced · 2 performance —
     // cpu only; hz, motion and looks stay the user's. Decorations die in game mode instead (Theme.apply)
     readonly property var modes: [
-        { name: "saver", short: "ECO", what: "power saver" },
-        { name: "balanced", short: "BAL", what: "balanced" },
-        { name: "performance", short: "MAX", what: "performance" }
+        { name: "saver", short: "ECO", icon: "\u{F032A}", what: "power saver" },
+        { name: "balanced", short: "BAL", icon: "\u{F029A}", what: "balanced" },
+        { name: "performance", short: "MAX", icon: "\u{F04C5}", what: "performance" }
     ]
     readonly property int mode: PowerProfiles.profile
     readonly property int modeCount: PowerProfiles.hasPerformanceProfile ? 3 : 2

@@ -259,22 +259,17 @@ PanelWindow {
             Lb { id: full; visible: false; text: "100"; px: 10 }
         }
     }
-    // power mode as a dot meter (Rules.modes): how many lit — such power. Click — next,
-    // hover (and battery) — card with choice
+    // power mode as one glyph (Rules.modes): click — next, hover (and battery) — card with choice
     Component {
         id: modeC
         Item {
             id: ticks
-            width: 40
+            width: 24
             height: 22
-            Seg {
+            Icon {
                 anchors.centerIn: parent
-                width: 40
-                height: 7
-                n: Rules.modeCount
-                f: (Rules.mode + 1) / Rules.modeCount
-                on: Theme.fg
-                off: Theme.s3
+                text: Rules.modes[Rules.mode].icon
+                color: Theme.fg
             }
             HoverHandler { cursorShape: Qt.PointingHandCursor; onHoveredChanged: { root.tickHot = hovered; root.peek(ticks); } Component.onDestruction: root.tickHot = false }
             TapHandler { onTapped: Rules.setMode((Rules.mode + 1) % Rules.modeCount) }
@@ -373,14 +368,12 @@ PanelWindow {
                                     radius: 40
                                     color: mo.on ? Theme.fg : moHov.hovered ? Theme.s3 : Theme.s2
                                     Behavior on color { ColorAnimation { duration: Theme.t } }
-                                    // strength as a ring of dots, like prefs: lit = (index + 1) / modeCount
-                                    Ring {
-                                        anchors { fill: parent; margins: 14 }
-                                        n: 40
-                                        dot: 6
-                                        f: (mo.index + 1) / Rules.modeCount
-                                        on: mo.on ? Theme.ink : Theme.fg
-                                        off: mo.on ? Theme.mute : Theme.s3
+                                    // glyph of this mode: selected — ink on white, else fg
+                                    Icon {
+                                        anchors.centerIn: parent
+                                        text: Rules.modes[mo.index].icon
+                                        font.pixelSize: 30
+                                        color: mo.on ? Theme.ink : Theme.fg
                                     }
                                     HoverHandler {
                                         id: moHov

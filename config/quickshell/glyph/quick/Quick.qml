@@ -205,7 +205,7 @@ PanelWindow {
                     Slider { icon: "\u{F00E0}"; visible: Sys.hasBri; value: Sys.bri; onMoved: v => Sys.setBri(v) }
                     Slider { icon: Sys.muted ? "\u{F075F}" : "\u{F057E}"; value: Sys.muted ? 0 : Sys.vol; onMoved: v => Sys.setVol(v) }
 
-                    // power mode, as in caelestia: cells, white fill moves to the selected one; dots are strength.
+                    // power mode, as in caelestia: cells, white fill moves to the selected one; glyph is the option.
                     // on the right is the game mode, as in caelestia (Rules.store.game): without animations, blur, shadows and gaps, tearing
                     Row {
                         width: parent.width
@@ -237,17 +237,11 @@ PanelWindow {
                                     height: modes.height
                                     Row {
                                         anchors.centerIn: parent
-                                        spacing: 10
-                                        // this option's strength as dots: lit = (index + 1) / modeCount, like the tick bars were
-                                        Seg {
+                                        spacing: 8
+                                        Icon {
                                             anchors.verticalCenter: parent.verticalCenter
-                                            width: 34
-                                            height: 7
-                                            n: Rules.modeCount
-                                            f: (mc.index + 1) / Rules.modeCount
-                                            spacing: 4
-                                            on: mc.on ? Theme.ink : Theme.fg
-                                            off: mc.on ? Theme.mute : Theme.s3
+                                            text: Rules.modes[mc.index].icon
+                                            color: mc.on ? Theme.ink : Theme.fg
                                         }
                                         Lb { anchors.verticalCenter: parent.verticalCenter; text: Rules.modes[mc.index].short; color: mc.on ? Theme.ink : Theme.grey }
                                     }

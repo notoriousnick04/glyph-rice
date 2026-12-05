@@ -1119,8 +1119,8 @@ PanelWindow {
                         Ring { anchors { fill: parent; margins: 14 } n: 40; dot: 6; f: (pc.index + 1) / Rules.modeCount; on: pc.on ? Theme.ink : Theme.fg; off: pc.on ? Theme.mute : Theme.s3 }
                         Column {
                             anchors.centerIn: parent
-                            spacing: 10
-                            Num { anchors.horizontalCenter: parent.horizontalCenter; text: pc.modelData.short; font.pixelSize: 54; color: pc.on ? Theme.ink : Theme.fg }
+                            spacing: 12
+                            Icon { anchors.horizontalCenter: parent.horizontalCenter; text: pc.modelData.icon; font.pixelSize: 64; color: pc.on ? Theme.ink : Theme.fg }
                             Lb { anchors.horizontalCenter: parent.horizontalCenter; text: pc.modelData.name; color: pc.on ? Theme.ink : Theme.grey }
                         }
                         TapHandler { onTapped: Rules.setMode(pc.index) }
