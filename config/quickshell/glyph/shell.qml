@@ -115,11 +115,9 @@ ShellRoot {
         target: Theme.state
         function onRoundingChanged() { Theme.apply(); }
     }
-    // ultra mode toggles blur and shadows on top of settings — repaint windows (refresh and motion set by Rules.setMode itself).
-    // Game mode — same and also animations
+    // Game mode toggles blur, shadows and animations on top of settings — repaint windows when it flips.
     Connections {
         target: Rules.store
-        function onUltraChanged() { Theme.apply(); }
         function onGameChanged() { Rules.motion(); Theme.apply(); }
     }
 

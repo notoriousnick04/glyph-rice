@@ -1089,8 +1089,8 @@ PanelWindow {
             Audio { id: aud; live: audioPage.visible && root.shown }
         }
 
-        // ---- POWER: power modes (Rules.modes) - four circles, the ring is lit according to strength, the selected white.
-        // ultra - power saver and another 60 Hz, without animations, blur and shadows on top of the settings ----
+        // ---- POWER: power modes (Rules.modes) - three circles, the ring is lit according to strength, the selected white.
+        // cpu profile only — hz, motion and looks are the user's ----
         Page {
             k: 8
             caption: `power · ${Rules.modes[Rules.mode].what} · ${Rules.hz} hz`
@@ -1116,11 +1116,11 @@ PanelWindow {
                             Rules.setMode(index);
                             e.accepted = true;
                         }
-                        Ring { anchors { fill: parent; margins: 14 } n: 40; dot: 6; f: (pc.index + 1) / 4; on: pc.on ? Theme.ink : Theme.fg; off: pc.on ? Theme.mute : Theme.s3 }
+                        Ring { anchors { fill: parent; margins: 14 } n: 40; dot: 6; f: (pc.index + 1) / Rules.modeCount; on: pc.on ? Theme.ink : Theme.fg; off: pc.on ? Theme.mute : Theme.s3 }
                         Column {
                             anchors.centerIn: parent
-                            spacing: 12
-                            Icon { anchors.horizontalCenter: parent.horizontalCenter; text: pc.modelData.icon; font.pixelSize: 64; color: pc.on ? Theme.ink : Theme.fg }
+                            spacing: 10
+                            Num { anchors.horizontalCenter: parent.horizontalCenter; text: pc.modelData.short; font.pixelSize: 54; color: pc.on ? Theme.ink : Theme.fg }
                             Lb { anchors.horizontalCenter: parent.horizontalCenter; text: pc.modelData.name; color: pc.on ? Theme.ink : Theme.grey }
                         }
                         TapHandler { onTapped: Rules.setMode(pc.index) }
@@ -1128,7 +1128,7 @@ PanelWindow {
                     }
                 }
             }
-            Lb { text: Rules.store.ultra ? `ultra · ${Rules.rates[0]} hz, no motion, no blur, no shadows — your settings come back when you leave` : "cpu profile only · hz, motion and looks stay yours" }
+            Lb { text: "cpu profile only · hz, motion and looks stay yours" }
             Lb { visible: !PowerProfiles.hasPerformanceProfile; text: "no performance profile on this machine" }
         }
 

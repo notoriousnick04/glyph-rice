@@ -59,7 +59,6 @@ Singleton {
             property bool blur: true
             property bool shadow: true
             property bool motion: true
-            property bool ultra: false   // ultra mode (setMode 0): 60 Hz and no decorations on top of settings
             property bool game: false    // game mode, like caelestia: no animations, blur, shadows, gaps and rounding, tearing (Theme.apply)
             // Colors
             property int palette: 0
@@ -305,36 +304,22 @@ Singleton {
         }
     }
 
-    // power modes, like caelestia: profile power-profiles-daemon. ultra on top — 60 Hz, no animations, blur and shadows,
-    // on top of own settings, not touching them: exit — restored. 0 ultra · 1 saver · 2 balanced · 3 performance.
-    // Windows (blur, shadows) applied by caller: Theme.apply() (windows() would strip its rounding)
-    // icon — MDI glyph each mode shows instead of tick bars: leaf → gauge → speedometer, rocket for ultra
+    // power modes, like caelestia: profile power-profiles-daemon. 0 saver · 1 balanced · 2 performance —
+    // cpu only; hz, motion and looks stay the user's. Decorations die in game mode instead (Theme.apply)
     readonly property var modes: [
-        { name: "ultra", short: "ULT", icon: "\u{F0463}", what: `power saver · ${rates[0]} hz · still` },
-        { name: "saver", short: "ECO", icon: "\u{F032A}", what: "power saver" },
-        { name: "balanced", short: "BAL", icon: "\u{F029A}", what: "balanced" },
-        { name: "performance", short: "MAX", icon: "\u{F04C5}", what: "performance" }
+        { name: "saver", short: "ECO", what: "power saver" },
+        { name: "balanced", short: "BAL", what: "balanced" },
+        { name: "performance", short: "MAX", what: "performance" }
     ]
-    readonly property int mode: store.ultra ? 0 : PowerProfiles.profile + 1
-    readonly property int modeCount: PowerProfiles.hasPerformanceProfile ? 4 : 3
+    readonly property int mode: PowerProfiles.profile
+    readonly property int modeCount: PowerProfiles.hasPerformanceProfile ? 3 : 2
     function setMode(i) {
-        i = Math.max(0, Math.min(modeCount - 1, i));
-        const hz0 = hz, moving0 = moving;
-        store.ultra = i === 0;
-        PowerProfiles.profile = i === 0 ? PowerProfile.PowerSaver : i - 1;
-        // monitor — only built-in and if refresh really differs: reconfiguring output blinks screen and resets hover
-        // (panels go dark)
-        if (hz !== hz0 && mon.name) {
-            hypr(rule(mon));
-            monReread.restart();
-        }
-        if (moving !== moving0) motion();
+        PowerProfiles.profile = Math.max(0, Math.min(modeCount - 1, i));
     }
-    // what's in effect: ultra overrides settings — lowest screen refresh, else nearest to chosen
-    readonly property int hz: store.ultra ? rates[0] : refreshHz
-    readonly property bool moving: store.motion && !store.ultra && !store.game
-    readonly property bool blurOn: store.blur && !store.ultra && !store.game
-    readonly property bool shadowOn: store.shadow && !store.ultra && !store.game
+    readonly property int hz: refreshHz
+    readonly property bool moving: store.motion && !store.game
+    readonly property bool blurOn: store.blur && !store.game
+    readonly property bool shadowOn: store.shadow && !store.game
 
     // shell start: everything except brightness (keys and OSD tweak it, don't overwrite on every launch)
     function applyAll() {

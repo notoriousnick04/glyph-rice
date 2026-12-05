@@ -238,7 +238,7 @@ Singleton {
                                  "#4A4A4A", "#F0434B", "#B5CCB4", "#E8D6A8", "#AABBD4", "#CDB6D6", "#ABCDCD", "#F2F2F2"]
 
     function apply() {
-        // game mode (Rules.store.game) — over settings, like ultra: frame 1, no gaps/rounding, tearing for
+        // game mode (Rules.store.game) — over settings: frame 1, no gaps/rounding, tearing for
         // windows with immediate (games, hyprland/rules.lua). Left — own values return, allow_tearing — false, as in general.lua
         const r = Rules.store, g = r.game;
         const c = x => `"rgb(${hex(x)})"`;
