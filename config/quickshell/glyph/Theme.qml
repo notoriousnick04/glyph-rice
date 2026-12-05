@@ -197,7 +197,7 @@ Singleton {
             property int rounding: 20      // hypr windows
             property int corners: 100      // shell panel corners, % of own; circles stay circles (Theme.corner)
             property bool edges: true      // Glyph edge bars (volume/brightness, flashes, progress)
-            property bool activate: false  // bottom-right Activate Linux watermark
+            property bool activated: false // Linux activated — the Activate Linux nag is gone (prefs → look)
             property int briSteps: 20      // brightness from keys: divisions on scale, 40/20/10 — step 2.5/5/10 %
             property bool quickHover: true // quick settings on hover right edge
             property bool deckHover: true  // deck — bottom center panel, pops on edge hover

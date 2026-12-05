@@ -61,7 +61,7 @@ ShellRoot {
                 onPowerClicked: power.visible ? power.close() : power.open()
                 onClockClicked: cal.toggle()
             }
-            Activate { screen: s.modelData; visible: Theme.state.activate }
+            Activate { screen: s.modelData; visible: !Theme.state.activated }
         }
     }
 
