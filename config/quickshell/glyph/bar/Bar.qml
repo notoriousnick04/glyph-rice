@@ -259,28 +259,17 @@ PanelWindow {
             Lb { id: full; visible: false; text: "100"; px: 10 }
         }
     }
-    // power mode with ticks (Rules.modes): ultra — one, performance — all; click — next,
-    // hover (and battery) — card with choice
+    // power mode as one glyph (Rules.modes): click — next, hover (and battery) — card with choice
     Component {
         id: modeC
         Item {
             id: ticks
-            width: 40
+            width: 24
             height: 22
-            Row {
+            Icon {
                 anchors.centerIn: parent
-                spacing: 2
-                Repeater {
-                    model: Rules.modeCount
-                    Rectangle {
-                        required property int index
-                        anchors.bottom: parent.bottom
-                        width: 3
-                        height: 5 + index * 3
-                        radius: 1.5
-                        color: index <= Rules.mode ? Theme.fg : Theme.s3
-                    }
-                }
+                text: Rules.modes[Rules.mode].icon
+                color: Theme.fg
             }
             HoverHandler { cursorShape: Qt.PointingHandCursor; onHoveredChanged: { root.tickHot = hovered; root.peek(ticks); } Component.onDestruction: root.tickHot = false }
             TapHandler { onTapped: Rules.setMode((Rules.mode + 1) % Rules.modeCount) }
@@ -379,21 +368,12 @@ PanelWindow {
                                     radius: 40
                                     color: mo.on ? Theme.fg : moHov.hovered ? Theme.s3 : Theme.s2
                                     Behavior on color { ColorAnimation { duration: Theme.t } }
-                                    // ticks: how many lit — such power
-                                    Row {
+                                    // glyph of this mode: selected — ink on white, else fg
+                                    Icon {
                                         anchors.centerIn: parent
-                                        spacing: 4
-                                        Repeater {
-                                            model: 4
-                                            Rectangle {
-                                                required property int index
-                                                anchors.bottom: parent.bottom
-                                                width: 5
-                                                height: 8 + index * 6
-                                                radius: 2.5
-                                                color: index <= mo.index ? (mo.on ? Theme.ink : Theme.fg) : (mo.on ? Theme.mute : Theme.s3)
-                                            }
-                                        }
+                                        text: Rules.modes[mo.index].icon
+                                        font.pixelSize: 30
+                                        color: mo.on ? Theme.ink : Theme.fg
                                     }
                                     HoverHandler {
                                         id: moHov

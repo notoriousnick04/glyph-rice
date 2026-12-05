@@ -308,11 +308,12 @@ Singleton {
     // power modes, like caelestia: profile power-profiles-daemon. ultra on top — 60 Hz, no animations, blur and shadows,
     // on top of own settings, not touching them: exit — restored. 0 ultra · 1 saver · 2 balanced · 3 performance.
     // Windows (blur, shadows) applied by caller: Theme.apply() (windows() would strip its rounding)
+    // icon — MDI glyph each mode shows instead of tick bars: leaf → gauge → speedometer, rocket for ultra
     readonly property var modes: [
-        { name: "ultra", short: "ULT", what: `power saver · ${rates[0]} hz · still` },
-        { name: "saver", short: "ECO", what: "power saver" },
-        { name: "balanced", short: "BAL", what: "balanced" },
-        { name: "performance", short: "MAX", what: "performance" }
+        { name: "ultra", short: "ULT", icon: "\u{F0463}", what: `power saver · ${rates[0]} hz · still` },
+        { name: "saver", short: "ECO", icon: "\u{F032A}", what: "power saver" },
+        { name: "balanced", short: "BAL", icon: "\u{F029A}", what: "balanced" },
+        { name: "performance", short: "MAX", icon: "\u{F04C5}", what: "performance" }
     ]
     readonly property int mode: store.ultra ? 0 : PowerProfiles.profile + 1
     readonly property int modeCount: PowerProfiles.hasPerformanceProfile ? 4 : 3
