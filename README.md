@@ -61,6 +61,7 @@ git clone https://github.com/notoriousnick04/glyph-rice ~/.local/share/glyph
 ~/.local/share/glyph/install.sh --with telegram  # same, extras picked up front
 ~/.local/share/glyph/install.sh --links          # any distro: symlinks only
 ~/.local/share/glyph/install.sh --power          # power button -> menu only (sudo); for --links and other distros
+~/.local/share/glyph/install.sh --sudoreset      # passwordless sudo off on every reboot (sudo); dev boxes
 ~/.local/share/glyph/install.sh --sddm           # login theme only (sudo); run again after editing it
 ```
 
@@ -85,9 +86,11 @@ The power button opens the menu instead of powering off: `install.sh` writes
 `--links` and non-Arch installs get it with `install.sh --power` (sudo). Holding the button still cuts power —
 that is firmware, below logind.
 
-Passwordless sudo for dev (quick settings → `sudo`, prefs → idle): `sudodev` writes
+Passwordless sudo for dev (quick settings → `sudo`): `sudodev` writes
 `/etc/sudoers.d/zz-glyph-sudo` (`<user> ALL=(ALL:ALL) NOPASSWD: ALL`) after polkit auth. The tile reads `sudo -n`, so it
-always shows what is really on; off also runs `sudo -k` so the cached timestamp dies at once. Undo — `sudo rm
+always shows what is really on; off also runs `sudo -k` so the cached timestamp dies at once. `install.sh --sudoreset`
+adds `/etc/tmpfiles.d/glyph-sudo-reset.conf`, which deletes the file on every boot — the toggle lasts for the session
+it was flipped in (undo — delete that conf). Undo the toggle itself — `sudo rm
 /etc/sudoers.d/zz-glyph-sudo`. Dev boxes only: while it is on, anything running as you is root.
 
 Monitor, backlight, GPU and sensors are detected. Keyboard layouts are in `hypr/hyprland/input.lua`,

@@ -4,6 +4,7 @@
 #   ./install.sh --with telegram   same without prompting (--with "" — only the rice itself)
 #   ./install.sh --links           symlinks only (on an already set up system)
 #   ./install.sh --power           only the power-button rule for logind (sudo); for --links and other distros
+#   ./install.sh --sudoreset       passwordless sudo dies on every reboot (sudo); dev boxes
 #   ./install.sh --sddm            only the login theme (sudo); after edits in config/sddm — again
 set -euo pipefail
 
@@ -122,6 +123,13 @@ powerkey() { # the button belongs to the shell: logind would power off before Hy
     fi
 }
 
+sudoreset() { # the sudo toggle is a session thing: NOPASSWD must not outlive the boot it was toggled on in
+    say "sudo reset: passwordless sudo off on every boot"
+    sudo mkdir -p /etc/tmpfiles.d
+    # r: remove at boot (systemd-tmpfiles runs before login); the toggle writes the file again when you want it
+    printf 'r /etc/sudoers.d/zz-glyph-sudo\n' | sudo tee /etc/tmpfiles.d/glyph-sudo-reset.conf >/dev/null
+}
+
 links() {
     say "symlinks (old files → $BACKUP)"
     local src dst
@@ -174,6 +182,7 @@ greeter() { # login theme. Copy, not link: sddm user can't read locked $HOME. fo
 case "${1:-}" in
     --links) links ;; # on any distro (NixOS, Fedora…): packages then yours, list — in README
     --power) powerkey ;;
+    --sudoreset) sudoreset ;;
     --sddm) greeter ;;
     ""|--with) command -v pacman >/dev/null || { echo "packages install on Arch only; on another distro: $0 --links"; exit 1; }
         [ "${1:-}" = --with ] && WITH="${*:2}" # both comma and space separated
@@ -181,5 +190,5 @@ case "${1:-}" in
         # spicetify needs Spotify already downloaded and logged in, so there's nothing to apply before first launch
         [[ " ${WITH//,/ } " == *" spotify "* ]] && say "spotify: launch it, log in, then run spicetify config custom_apps marketplace && spicetify backup apply"
         say "done. reboot and pick Hyprland in sddm" ;;
-    *) echo "usage: $0 [--with telegram,spotify,clash | --links | --power | --sddm]"; exit 1 ;;
+    *) echo "usage: $0 [--with telegram,spotify,clash | --links | --power | --sudoreset | --sddm]"; exit 1 ;;
 esac
