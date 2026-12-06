@@ -20,6 +20,7 @@ import "settings"
 import "shot"
 import "vpn"
 import "wall"
+import "keys"
 
 // glyph: rice in the spirit of nothing os. Home on wallpaper, bar, launcher, quick settings,
 // Glyph bars along edges instead of OSD, notification island, power menu, settings, deck (dashboard at bottom), clipboard, charms (emoji and symbols), screenshots, vpn, wallpapers. Locking — separate process (lock.qml).
@@ -41,6 +42,7 @@ ShellRoot {
     Shot { id: shot }
     Vpn { id: vpn }
     Walls { id: walls }
+    Keys { id: keys }
 
     Variants {
         model: Quickshell.screens
@@ -144,6 +146,7 @@ ShellRoot {
     Shortcut { name: "clip"; description: "clipboard"; onPressed: clip.toggle() }
     Shortcut { name: "charms"; description: "emoji, kaomoji, symbols"; onPressed: charms.toggle() }
     Shortcut { name: "wall"; description: "wallpapers"; onPressed: walls.toggle() }
+    Shortcut { name: "keys"; description: "keybinds cheat sheet"; onPressed: keys.toggle() }
     Shortcut { name: "game"; description: "game mode"; onPressed: Rules.store.game = !Rules.store.game }
 
     component Shortcut: GlobalShortcut { appid: "shell" }
